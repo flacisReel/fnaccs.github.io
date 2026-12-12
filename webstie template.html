@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/fnaccs</title>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: white;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 15%, #47117a 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 45%, #32105f 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, #54128b 0%, transparent 55%),
+        linear-gradient(135deg, #10051e, #1d0933, #10051e);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* PARTICLES */
+
+#particles-js {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* CONTENT */
+
+header, nav, section, footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 85px 20px 65px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(139, 43, 255, 0.24),
+        transparent 70%
+    );
+}
+
+header h1 {
+    font-size: 75px;
+    margin: 0;
+    font-weight: 900;
+    text-shadow:
+        0 0 10px #a64aff,
+        0 0 25px #8425ff,
+        0 0 55px #7020ff;
+}
+
+header p {
+    color: #e0c8ff;
+    margin-top: 15px;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 20px;
+    background: rgba(20, 7, 35, 0.75);
+    backdrop-filter: blur(15px);
+    border-top: 1px solid #8b39d455;
+    border-bottom: 1px solid #8b39d455;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: #eee0ff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #c084ff;
+    text-shadow: 0 0 12px #a64aff;
+}
+
+/* SECTIONS */
+
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 18px #a64aff;
+}
+
+/* WELCOME */
+
+.welcome-text {
+    max-width: 750px;
+    margin: 20px auto 0;
+    text-align: center;
+    color: #dbc3f5;
+    font-size: 17px;
+    line-height: 1.9;
+    letter-spacing: 0.6px;
+    font-weight: 400;
+    text-shadow: 0 0 12px rgba(174, 100, 255, 0.35);
+    padding: 0 15px;
+}
+
+.welcome-line {
+    width: 100px;
+    height: 2px;
+    margin: 25px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #bd75ff,
+        transparent
+    );
+    box-shadow: 0 0 15px #a64aff;
+    border-radius: 10px;
+}
+
+/* DISCORD SECTION */
+
+.discord-section {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(119, 38, 190, 0.3),
+        rgba(40, 12, 65, 0.7)
+    );
+    border: 1px solid #a64aff66;
+    border-radius: 18px;
+    padding: 65px 25px;
+    box-shadow: 0 0 30px rgba(140, 50, 220, 0.2);
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.discord-section:hover {
+    box-shadow:
+        0 0 25px rgba(166, 74, 255, 0.3),
+        0 0 50px rgba(140, 50, 220, 0.15);
+}
+
+.discord-section h2 {
+    font-size: 32px;
+    margin-top: 0;
+    text-shadow: 0 0 15px #a64aff;
+}
+
+.discord-section p {
+    color: #d3b9f5;
+    line-height: 1.8;
+    font-size: 16px;
+    max-width: 550px;
+    margin: 15px auto;
+}
+
+/* BUTTON */
+
+.discord-button {
+    display: inline-block;
+    padding: 15px 45px;
+    margin-top: 20px;
+    background: linear-gradient(90deg, #7024bd, #a13bfa);
+    color: white;
+    border: 1px solid #c084ff55;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 0 15px rgba(145, 55, 255, 0.3);
+    transition: 0.25s;
+}
+
+.discord-button:hover {
+    background: linear-gradient(90deg, #8b31df, #bb6aff);
+    box-shadow: 0 0 25px #a64aff;
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(15, 5, 25, 0.65);
+    border-top: 1px solid #a64aff33;
+    color: #a98bc5;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 48px;
+    }
+
+    nav {
+        gap: 18px;
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .welcome-text {
+        font-size: 15px;
+    }
+
+    .discord-section h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLES BACKGROUND -->
+<div id="particles-js"></div>
+
+<!-- HEADER -->
+<header id="home">
+    <h1>/fnaccs</h1>
+    <p>Your one-stop shop for Fortnite accounts.</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#welcome">About</a>
+    <a href="#discord">Discord</a>
+</nav>
+
+<!-- WELCOME SECTION -->
+<section id="welcome">
+
+    <h2 class="section-title">Welcome to /fnaccs</h2>
+
+    <p class="welcome-text">
+        Discover rare Fortnite cosmetics, explore exclusive
+        collections, and find your next favorite account.
+    </p>
+
+    <div class="welcome-line"></div>
+
+</section>
+
+<!-- DISCORD SECTION -->
+<section id="discord">
+
+    <div class="discord-section">
+
+        <h2>Looking for a Fortnite Account?</h2>
+
+        <p>
+            Join our Discord server to explore our community,
+            see updates, and find out more!
+        </p>
+
+        <a class="discord-button"
+           href="https://discord.gg/b5BCKsasfv"
+           target="_blank"
+           rel="noopener noreferrer">
+            Join Our Discord
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 /fnaccs. All rights reserved.
+</footer>
+
+<!-- PARTICLES CONFIGURATION -->
+<script>
+
+particlesJS("particles-js", {
+
+    particles: {
+
+        number: {
+            value: 85,
+            density: {
+                enable: true,
+                value_area: 800
+            }
+        },
+
+        color: {
+            value: ["#a64aff", "#d8b5ff", "#ffffff", "#7624c7"]
+        },
+
+        shape: {
+            type: "circle"
+        },
+
+        opacity: {
+            value: 0.55,
+            random: true,
+            anim: {
+                enable: true,
+                speed: 0.7,
+                opacity_min: 0.15,
+                sync: false
+            }
+        },
+
+        size: {
+            value: 3,
+            random: true,
+            anim: {
+                enable: true,
+                speed: 2,
+                size_min: 0.5,
+                sync: false
+            }
+        },
+
+        line_linked: {
+            enable: true,
+            distance: 150,
+            color: "#a64aff",
+            opacity: 0.35,
+            width: 1
+        },
+
+        move: {
+            enable: true,
+            speed: 2.5,
+            direction: "none",
+            random: false,
+            straight: false,
+            out_mode: "out",
+            bounce: false
+        }
+    },
+
+    interactivity: {
+
+        detect_on: "canvas",
+
+        events: {
+
+            onhover: {
+                enable: true,
+                mode: "grab"
+            },
+
+            onclick: {
+                enable: true,
+                mode: "push"
+            },
+
+            resize: true
+        },
+
+        modes: {
+
+            grab: {
+                distance: 160,
+                line_linked: {
+                    opacity: 0.7
+                }
+            },
+
+            push: {
+                particles_nb: 4
+            }
+        }
+    },
+
+    retina_detect: true
+
+});
+
+</script>
+
+</body>
+</html>
